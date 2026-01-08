@@ -1,0 +1,16 @@
+{{ if .Values.db.deploy }}
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: "{{ .Release.Name }}-postgres-service"
+  name: "{{ include "db.hostname" . }}"
+spec:
+  selector:
+    app: "{{ .Release.Name }}-postgres-pod"
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+  type: ClusterIP
+{{- end -}}

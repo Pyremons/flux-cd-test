@@ -1,0 +1,51 @@
+keycloak:
+  replicaCount: 1
+
+  image:
+    repository: quay.io/keycloak/keycloak
+    tag: 26.4.7
+
+  startupProbe:
+    periodSeconds: 1
+    failureThreshold: 600
+
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 2000Mi
+    requests:
+      cpu: 500m
+      memory: 1700Mi
+
+admin:
+  username: admin
+  password: admin
+
+db:
+  deploy: true
+
+  replicaCount: 1
+
+  image:
+    repository: mirror.gcr.io/postgres
+    tag: 17
+
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 2000Mi
+    requests:
+      cpu: 500m
+      memory: 1700Mi
+
+  url: keycloak
+  host: postgres-service
+  name: postgres
+  username: admindb
+  password: admindb
+
+ingress:
+  name: keycloak-ingress
+  spec:
+    host: test-live-intelligence.francecentral.cloudapp.azure.com
+    portnumber: 8080
